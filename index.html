@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لبسبوستي ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Arabic Romantic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            roseSoft: '#fdf2f4',
+            roseBlush: '#f7d9df',
+            crimsonDust: '#9e2a45',
+            crimsonDeep: '#6d192e',
+            ivoryWarm: '#fffaf9',
+          },
+          keyframes: {
+            shake: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '20%': { transform: 'translateX(-8px)' },
+              '40%': { transform: 'translateX(8px)' },
+              '60%': { transform: 'translateX(-6px)' },
+              '80%': { transform: 'translateX(6px)' },
+            },
+            floatUp: {
+              '0%': { transform: 'translateY(100vh) scale(0.7) rotate(0deg)', opacity: '0' },
+              '15%': { opacity: '0.55' },
+              '85%': { opacity: '0.45' },
+              '100%': { transform: 'translateY(-12vh) scale(1.15) rotate(18deg)', opacity: '0' },
+            },
+            pulseSoft: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.06)' },
+            },
+          },
+          animation: {
+            shake: 'shake 0.42s ease-in-out',
+            floatUp: 'floatUp linear infinite',
+            pulseSoft: 'pulseSoft 3.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top right, #fdecef 0%, #fffaf9 48%, #f9e3e8 100%);
+      color: #3b1721;
+      overflow-x: hidden;
+    }
+
+    /* 3D Flip Cards for Secret Notes */
+    .flip-card {
+      perspective: 1100px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle glassmorphism */
+    .glass-card {
+      background: rgba(255, 250, 249, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(158, 42, 69, 0.14);
+    }
+
+    /* Custom range slider */
+    input[type="range"].romantic-slider {
+      accent-color: #9e2a45;
+      cursor: pointer;
+    }
+
+    /* Heart-burst birthday letter reveal */
+    .birthday-letter-panel {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      overflow: hidden;
+      transition: max-height 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.55s ease,
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .birthday-letter-panel.open {
+      max-height: 1100px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    @keyframes heartBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+        opacity: 0.95;
+      }
+      50% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      color: #9e2a45;
+      animation: heartBurst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-crimsonDust/20 selection:text-crimsonDeep">
+
+  <!-- Floating Hearts Background Layer -->
+  <div id="hearts-layer" class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <!-- ==================== LOCK SCREEN ==================== -->
+  <section id="lock-screen" class="relative z-10 min-h-screen flex items-center justify-center px-4 py-10 transition-all duration-700">
+    <div id="lock-card" class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 shadow-[0_20px_60px_rgba(109,25,46,0.12)] text-center">
+      <div class="mx-auto mb-5 w-16 h-16 rounded-2xl bg-gradient-to-br from-crimsonDust to-crimsonDeep text-white flex items-center justify-center shadow-lg shadow-crimsonDust/25 animate-pulseSoft">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <p class="text-xs tracking-wide uppercase text-crimsonDust/80 font-medium mb-1">ركن سري صغير</p>
+      <h1 class="font-serif text-3xl sm:text-4xl text-crimsonDeep font-bold mb-2">لبسبوستي</h1>
+      <p class="text-sm text-[#6b3946] leading-relaxed mb-6">
+        المكان ده معمول مخصوص ليكي. اكتبي كلمة السر عشان نفتح الباب.
+      </p>
+
+      <form id="unlock-form" class="space-y-4" novalidate>
+        <div class="relative">
+          <input
+            id="password-input"
+            type="password"
+            autocomplete="off"
+            placeholder="اكتبي كلمة السر هنا..."
+            aria-label="كلمة السر"
+            class="w-full rounded-2xl border border-crimsonDust/25 bg-white/90 px-4 py-3.5 text-center text-base text-crimsonDeep placeholder:text-[#a67682] focus:outline-none focus:ring-2 focus:ring-crimsonDust/40 focus:border-crimsonDust transition"
+          />
+          <button
+            type="button"
+            id="toggle-password"
+            aria-label="إظهار أو إخفاء كلمة السر"
+            class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-crimsonDust/75 hover:text-crimsonDeep px-2 py-1 rounded-lg transition"
+          >
+            إظهار
+          </button>
+        </div>
+
+        <p id="lock-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl py-2 px-3">
+          مش دي كلمة السر يا بسبوستي.. جرّبي تاني ❤️
+        </p>
+
+        <button
+          type="submit"
+          class="w-full rounded-2xl bg-gradient-to-r from-crimsonDust to-crimsonDeep text-white font-semibold py-3.5 shadow-md shadow-crimsonDust/25 hover:brightness-105 active:scale-[0.99] transition"
+        >
+          افتحي قلبي ❤️
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-crimsonDust/10 text-xs text-[#7d4b58] flex items-center justify-center gap-1.5">
+        <span>تلميح:</span>
+        <span class="font-medium text-crimsonDust">أجمل كلمة بنقولها لبعض بالإنجليزي (4 حروف)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN ROMANTIC APP ==================== -->
+  <main id="main-app" class="hidden relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 opacity-0 transition-opacity duration-700">
+
+    <!-- Top Bar -->
+    <header class="glass-card rounded-3xl p-5 sm:p-7 shadow-[0_14px_40px_rgba(109,25,46,0.08)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-roseBlush/70 text-crimsonDeep px-3.5 py-1 text-xs font-semibold mb-2">
+          <span>❤️</span>
+          <span>عالمنا الخاص</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimsonDeep">أهلاً يا بسبوستي</h2>
+        <p class="text-sm text-[#6d3d49] mt-1">كل تفصيلة هنا معموله عشان تفكرك قد إيه إنتِ غالية.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="open-settings-btn"
+          class="rounded-2xl border border-crimsonDust/25 bg-white/85 hover:bg-roseSoft text-crimsonDeep text-sm font-medium px-4 py-2.5 transition"
+        >
+          إعدادات الذكريات
+        </button>
+        <button
+          id="lock-again-btn"
+          class="rounded-2xl bg-crimsonDust/10 hover:bg-crimsonDust/20 text-crimsonDeep text-sm font-medium px-4 py-2.5 transition"
+        >
+          قفل الصفحة
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Love Letter / Quote -->
+    <section class="glass-card rounded-3xl p-7 sm:p-10 text-center shadow-[0_18px_50px_rgba(109,25,46,0.09)] relative overflow-hidden">
+      <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-roseBlush/50 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-12 -right-12 w-44 h-44 rounded-full bg-crimsonDust/10 blur-2xl pointer-events-none"></div>
+
+      <p class="font-serif text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.9] text-crimsonDeep max-w-3xl mx-auto relative z-10">
+        «يمكن الكلام مش دايمًا بيعرف يوصف اللي جوانا، بس إنتِ ليكي مكانة مختلفة عندي، وعلشان كده عملتلك حاجة صغيرة مخصوص عشانك. ❤️»
+      </p>
+
+      <!-- Days Together Counter -->
+      <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 rounded-2xl bg-white/85 border border-crimsonDust/15 px-6 py-4 relative z-10">
+        <div class="text-center">
+          <div id="days-counter" class="text-3xl sm:text-4xl font-bold text-crimsonDust">0</div>
+          <div class="text-xs text-[#73434f]">يوم مع بعض</div>
+          <div id="ymd-breakdown" class="text-[11px] text-crimsonDust/80 font-medium mt-0.5"></div>
+        </div>
+        <div class="h-9 w-px bg-crimsonDust/15"></div>
+        <div class="text-right">
+          <div class="text-xs text-[#73434f]">منذ بداية حكايتنا</div>
+          <div id="start-date-label" class="text-sm font-semibold text-crimsonDeep">24/2/2023</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Romantic Music Player -->
+    <section class="glass-card rounded-3xl p-6 sm:p-7 shadow-[0_14px_40px_rgba(109,25,46,0.08)]">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="flex items-center gap-4">
+          <button
+            id="play-music-btn"
+            aria-label="تشغيل أو إيقاف الموسيقى"
+            class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-crimsonDust to-crimsonDeep text-white flex items-center justify-center shadow-lg shadow-crimsonDust/25 hover:scale-105 active:scale-95 transition"
+          >
+            <!-- Play Icon -->
+            <svg id="icon-play" class="w-6 h-6 translate-x-[-1px]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Pause Icon -->
+            <svg id="icon-pause" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-lg text-crimsonDeep">موسيقى هادئة ليكي</h3>
+              <span id="music-status" class="text-xs px-2.5 py-0.5 rounded-full bg-roseBlush text-crimsonDeep">متوقفة</span>
+            </div>
+            <p id="track-name" class="text-sm text-[#6d3d49] mt-0.5">معزوفة بيانو رومانسية مدمجة (أو ارفع أغنيتك المفضلة)</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xs text-[#6d3d49] whitespace-nowrap">الصوت</span>
+            <input
+              id="volume-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.02"
+              value="0.45"
+              class="romantic-slider w-28"
+            />
+          </div>
+
+          <label class="cursor-pointer rounded-2xl border border-crimsonDust/25 bg-white/90 hover:bg-roseSoft text-crimsonDeep text-xs sm:text-sm font-medium px-4 py-2.5 text-center transition">
+            <span>اختيار ملف صوتي (MP3/WAV)</span>
+            <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <audio id="custom-audio" class="hidden" loop></audio>
+    </section>
+
+    <!-- Birthday Letter Emerging From The Heart -->
+    <section id="birthday-section" class="glass-card rounded-3xl p-6 sm:p-9 shadow-[0_18px_50px_rgba(109,25,46,0.1)] relative overflow-hidden">
+      <div class="absolute -top-12 right-1/4 w-44 h-44 rounded-full bg-roseBlush/60 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <button
+          id="open-birthday-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="birthday-letter-panel"
+          class="group relative inline-flex flex-col items-center justify-center gap-2 focus:outline-none"
+        >
+          <span class="w-20 h-20 rounded-full bg-gradient-to-br from-crimsonDust to-crimsonDeep text-white flex items-center justify-center shadow-[0_14px_34px_rgba(158,42,69,0.35)] group-hover:scale-105 active:scale-95 transition animate-pulseSoft">
+            <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </span>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-crimsonDeep">رسالة عيد ميلاد طالعة من القلب</span>
+          <span id="birthday-toggle-hint" class="text-xs sm:text-sm text-[#784653] bg-white/85 border border-crimsonDust/15 rounded-full px-4 py-1">
+            اضغطي هنا عشان تفتحي الرسالة ❤️
+          </span>
+        </button>
+
+        <div id="birthday-letter-panel" class="birthday-letter-panel w-full max-w-3xl mt-6">
+          <div class="rounded-3xl bg-white/90 border border-crimsonDust/20 p-6 sm:p-9 text-right shadow-inner space-y-5">
+            <div class="flex items-center justify-between border-b border-crimsonDust/10 pb-3">
+              <h4 class="font-serif text-2xl sm:text-3xl font-bold text-crimsonDeep">بسبوستي ❤️</h4>
+              <span class="text-xs rounded-full bg-roseBlush text-crimsonDeep px-3 py-1 font-semibold">عيد ميلاد سعيد</span>
+            </div>
+
+            <p class="font-serif text-xl sm:text-2xl leading-[2] text-[#4b1d2a]">
+              من يوم 24/2/2023 وحياتي بقى ليها معنى تاني، ضحكة أهدى، وأمان أكبر. في عيد ميلادك بتمنالك سنة كلها سعادة ورزق وصحة وفرحة يا نور عيني، ربنا يخليكي ليا وما يحرمني منك ولا من حنيتك عليا ولا من وقفتك جمبي، ربنا يخليكي ليا العمر كله ونفضل حبايب وحبنا مش بيقل أبدًا.
+            </p>
+
+            <blockquote class="rounded-2xl bg-roseSoft/90 border-r-4 border-crimsonDust p-5 sm:p-6">
+              <p class="font-serif text-lg sm:text-xl leading-[1.95] text-crimsonDeep italic">
+                «السنة دي جريت بسرعة، بس أحلى ما فيها إنك كنتي فيها. شكرًا على كل خروجة وكل ضحكة، وعلى كل مرة قلتيلي «هتعدّي».. وعدّت. السنة الجاية عندي ليها خطط كتير، وإنتي في كل واحدة منهم.»
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Love Notes / Flip Cards -->
+    <section class="space-y-4">
+      <div class="flex items-end justify-between px-1">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crimsonDeep">رسائل سرية صغيرة</h3>
+          <p class="text-sm text-[#6d3d49]">اضغطي على أي كارت عشان تقرأي اللي جواه</p>
+        </div>
+      </div>
+
+      <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Photo Gallery ("صورنا") -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+        <div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-crimsonDeep">صورنا</h3>
+          <p class="text-sm text-[#6d3d49]">ارفعي صوركم من جهازك واكتبي تعليق لكل ذكرى</p>
+        </div>
+
+        <label class="cursor-pointer inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-crimsonDust to-crimsonDeep text-white text-sm font-semibold px-5 py-2.5 shadow-md shadow-crimsonDust/20 hover:brightness-105 transition">
+          <span>+ إضافة صور</span>
+          <input id="photo-file-input" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Drag & Drop Zone -->
+      <div
+        id="drop-zone"
+        class="glass-card rounded-3xl border-2 border-dashed border-crimsonDust/30 p-6 text-center hover:border-crimsonDust/60 transition cursor-pointer"
+      >
+        <p class="text-sm font-medium text-crimsonDeep">اسحبي الصور هنا أو اضغطي لاختيارها من موبايلك / لابتوبك</p>
+        <p class="text-xs text-[#7c4c58] mt-1">
+          ملاحظة: الصور تُحفظ محليًا في المتصفح (LocalStorage)، يُفضّل صور بحجم متوسط حتى لا يمتلئ التخزين.
+        </p>
+      </div>
+
+      <p id="storage-warning" class="hidden text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5"></p>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <footer class="text-center text-xs text-[#7e4d5a] pt-4 pb-8">
+      معمول بحب لبسبوستي ❤️
+    </footer>
+  </main>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg text-crimsonDeep">إعدادات الذكريات</h3>
+        <button id="close-settings-btn" class="text-sm text-[#7a4956] hover:text-crimsonDeep px-2 py-1">إغلاق</button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="start-date-input" class="block text-sm font-medium text-crimsonDeep">تاريخ بداية حكايتكم</label>
+        <input
+          id="start-date-input"
+          type="date"
+          class="w-full rounded-2xl border border-crimsonDust/25 bg-white px-4 py-2.5 text-sm text-crimsonDeep focus:outline-none focus:ring-2 focus:ring-crimsonDust/40"
+        />
+      </div>
+
+      <div class="pt-2 flex flex-col gap-2.5">
+        <button
+          id="save-settings-btn"
+          class="w-full rounded-2xl bg-crimsonDust text-white font-semibold py-2.5 text-sm hover:bg-crimsonDeep transition"
+        >
+          حفظ التاريخ
+        </button>
+        <button
+          id="reset-gallery-btn"
+          class="w-full rounded-2xl border border-red-200 bg-red-50 text-red-700 font-medium py-2.5 text-sm hover:bg-red-100 transition"
+        >
+          استعادة الصور الافتراضية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Message Box -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden rounded-2xl bg-crimsonDeep text-white text-sm px-5 py-3 shadow-xl"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        unlocked: 'basbousti_unlocked_v1',
+        startDate: 'basbousti_start_date_v1',
+        photos: 'basbousti_photos_v2',
+      };
+
+      const DEFAULT_START_DATE = '2023-02-24';
+
+      const SECRET_NOTES = [
+        {
+          title: 'الرسالة الأولى',
+          hint: 'اضغطي للفتح',
+          body: 'ضحكتك أكتر حاجة بتطمني في الدنيا كلها، وبتخلي أي يوم صعب يعدي وكأنه مكنش موجود.',
+        },
+        {
+          title: 'الرسالة الثانية',
+          hint: 'اضغطي للفتح',
+          body: 'إنتِ مش بس هتبقي خطيبتي ومراتي، إنتِ الأمان اللي برجعله، والضحكة اللي بتهون أي تعب، والشريكة اللي نفسي أكمل معاها كل تفاصيل عمري من أول يوم بدأنا فيه الحكاية لحد آخر نفس.',
+        },
+        {
+          title: 'الرسالة الثالثة',
+          hint: 'اضغطي للفتح',
+          body: 'أحلى حاجة في الدنيا إن في حد يفهم سكوتك قبل كلامك. شكرًا على كل تفصيلة صغيرة، على كل مرة هونتِ فيها عليا، وعلى إنك بتخلي الأيام العادية تتحول لذكرى تتحب. اللي جاي أحلى طول ما إنتِ فيه. ❤️',
+        },
+        {
+          title: 'الرسالة الرابعة',
+          hint: 'اضغطي للفتح',
+          body: 'مستني اليوم اللي نكمل فيه بيتنا سوا، وأقولك كل يوم إنك أحلى بسبوستي.',
+        },
+      ];
+
+      function createFallbackSvg(title, subtitle) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fdecef"/>
+              <stop offset="100%" stop-color="#f7d9df"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <circle cx="400" cy="210" r="68" fill="#9e2a45" opacity="0.14"/>
+          <text x="400" y="228" text-anchor="middle" font-size="64" fill="#9e2a45">♥</text>
+          <text x="400" y="330" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="40" font-weight="700" fill="#6d192e">${title}</text>
+          <text x="400" y="388" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="24" fill="#8b374d">${subtitle}</text>
+        </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      const DEFAULT_PHOTOS = [
+        {
+          id: 'memory-1',
+          title: 'أول ذكرى',
+          src: '53a4db6e-abd0-4735-98dd-db45bf179609.jpeg',
+          fallbackSrc: createFallbackSvg('أول ذكرى', 'الجاكيت الأبيض وبداية الحكاية'),
+          caption: 'الجاكيت الأبيض وبداية الحكاية اللي غيرت كل حاجة',
+          isDefault: true,
+        },
+        {
+          id: 'memory-2',
+          title: 'كل صورة ليها حكاية',
+          src: 'IMG_8952.jpeg',
+          fallbackSrc: createFallbackSvg('كل صورة ليها حكاية', 'ضحكتنا اللي بتهون أي تعب'),
+          caption: 'ضحكتنا اللي بتهون أي تعب وتفضل محفورة',
+          isDefault: true,
+        },
+        {
+          id: 'memory-3',
+          title: 'اللي جاي أحلى',
+          src: 'f1bff236-75aa-4939-aaa0-5af2f0423df3.jpg',
+          fallbackSrc: createFallbackSvg('اللي جاي أحلى', 'خطوة ورا خطوة وأجمل أيامنا قدام'),
+          caption: 'خطوة ورا خطوة، وأجمل أيامنا لسه قدامنا',
+          isDefault: true,
+        },
+      ];
+
+      // DOM elements
+      const lockScreen = document.getElementById('lock-screen');
+      const lockCard = document.getElementById('lock-card');
+      const unlockForm = document.getElementById('unlock-form');
+      const passwordInput = document.getElementById('password-input');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const lockError = document.getElementById('lock-error');
+      const mainApp = document.getElementById('main-app');
+      const lockAgainBtn = document.getElementById('lock-again-btn');
+
+      const daysCounterEl = document.getElementById('days-counter');
+      const ymdBreakdownEl = document.getElementById('ymd-breakdown');
+      const startDateLabelEl = document.getElementById('start-date-label');
+      const notesGrid = document.getElementById('notes-grid');
+      const galleryGrid = document.getElementById('gallery-grid');
+      const photoFileInput = document.getElementById('photo-file-input');
+      const dropZone = document.getElementById('drop-zone');
+      const storageWarning = document.getElementById('storage-warning');
+
+      // Settings modal
+      const settingsModal = document.getElementById('settings-modal');
+      const openSettingsBtn = document.getElementById('open-settings-btn');
+      const closeSettingsBtn = document.getElementById('close-settings-btn');
+      const startDateInput = document.getElementById('start-date-input');
+      const saveSettingsBtn = document.getElementById('save-settings-btn');
+      const resetGalleryBtn = document.getElementById('reset-gallery-btn');
+
+      // Music player
+      const playMusicBtn = document.getElementById('play-music-btn');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const musicStatus = document.getElementById('music-status');
+      const trackName = document.getElementById('track-name');
+      const volumeSlider = document.getElementById('volume-slider');
+      const audioFileInput = document.getElementById('audio-file-input');
+      const customAudio = document.getElementById('custom-audio');
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
+      }
+
+      // Floating hearts generator
+      function createFloatingHearts() {
+        const layer = document.getElementById('hearts-layer');
+        const symbols = ['❤', '♥', '♡', '✦'];
+        const count = window.innerWidth < 640 ? 10 : 18;
+
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.textContent = symbols[i % symbols.length];
+          const size = 14 + Math.random() * 18;
+          const left = Math.random() * 100;
+          const duration = 11 + Math.random() * 12;
+          const delay = Math.random() * 10;
+
+          span.className = 'absolute text-crimsonDust/30 select-none animate-floatUp';
+          span.style.fontSize = `${size}px`;
+          span.style.left = `${left}%`;
+          span.style.animationDuration = `${duration}s`;
+          span.style.animationDelay = `-${delay}s`;
+          layer.appendChild(span);
+        }
+      }
+
+      // Birthday letter reveal & subtle heart burst
+      const openBirthdayBtn = document.getElementById('open-birthday-btn');
+      const birthdayPanel = document.getElementById('birthday-letter-panel');
+      const birthdayHint = document.getElementById('birthday-toggle-hint');
+
+      function triggerHeartBurst(originEl) {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const hearts = ['❤', '♥', '💕', '💗'];
+
+        for (let i = 0; i < 16; i++) {
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+          const dist = 75 + Math.random() * 115;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist - 35;
+          const rot = (Math.random() - 0.5) * 55;
+
+          const el = document.createElement('span');
+          el.className = 'burst-heart';
+          el.textContent = hearts[i % hearts.length];
+          el.style.left = `${cx}px`;
+          el.style.top = `${cy}px`;
+          el.style.fontSize = `${16 + Math.random() * 14}px`;
+          el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+          el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+          el.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        }
+      }
+
+      openBirthdayBtn.addEventListener('click', () => {
+        const isOpen = birthdayPanel.classList.toggle('open');
+        openBirthdayBtn.setAttribute('aria-expanded', String(isOpen));
+        birthdayHint.textContent = isOpen ? 'اضغطي لإغلاق الرسالة' : 'اضغطي هنا عشان تفتحي الرسالة ❤️';
+        if (isOpen) {
+          triggerHeartBurst(openBirthdayBtn);
+        }
+      });
+
+      // Password gate logic
+      togglePasswordBtn.addEventListener('click', () => {
+        const isPass = passwordInput.type === 'password';
+        passwordInput.type = isPass ? 'text' : 'password';
+        togglePasswordBtn.textContent = isPass ? 'إخفاء' : 'إظهار';
+      });
+
+      function unlockApp(instant = false) {
+        sessionStorage.setItem(STORAGE_KEYS.unlocked, '1');
+        lockError.classList.add('hidden');
+        lockScreen.classList.add('hidden');
+        mainApp.classList.remove('hidden');
+
+        if (instant) {
+          mainApp.classList.remove('opacity-0');
+        } else {
+          requestAnimationFrame(() => mainApp.classList.remove('opacity-0'));
+        }
+      }
+
+      unlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = passwordInput.value.trim().toLowerCase();
+        if (entered === 'love') {
+          unlockApp(false);
+          showToast('نورتي عالمنا يا بسبوستي ❤️');
+        } else {
+          lockError.classList.remove('hidden');
+          lockCard.classList.remove('animate-shake');
+          void lockCard.offsetWidth;
+          lockCard.classList.add('animate-shake');
+        }
+      });
+
+      lockAgainBtn.addEventListener('click', () => {
+        stopAllMusic();
+        sessionStorage.removeItem(STORAGE_KEYS.unlocked);
+        passwordInput.value = '';
+        mainApp.classList.add('opacity-0');
+        setTimeout(() => {
+          mainApp.classList.add('hidden');
+          lockScreen.classList.remove('hidden');
+        }, 250);
+      });
+
+      // Days counter
+      function formatSlashDate(isoDate) {
+        const parts = (isoDate || DEFAULT_START_DATE).split('-');
+        if (parts.length !== 3) return '24/2/2023';
+        return `${Number(parts[2])}/${Number(parts[1])}/${parts[0]}`;
+      }
+
+      function getCalendarBreakdown(start, end) {
+        let years = end.getFullYear() - start.getFullYear();
+        let months = end.getMonth() - start.getMonth();
+        let days = end.getDate() - start.getDate();
+
+        if (days < 0) {
+          const prevMonthLastDay = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+          days += prevMonthLastDay;
+          months -= 1;
+        }
+        if (months < 0) {
+          months += 12;
+          years -= 1;
+        }
+        return {
+          years: Math.max(0, years),
+          months: Math.max(0, months),
+          days: Math.max(0, days),
+        };
+      }
+
+      function updateDaysCounter() {
+        const saved = localStorage.getItem(STORAGE_KEYS.startDate);
+        const dateStr = saved === '2025-02-14' || !saved ? DEFAULT_START_DATE : saved;
+        if (!saved || saved === '2025-02-14') {
+          localStorage.setItem(STORAGE_KEYS.startDate, DEFAULT_START_DATE);
+        }
+
+        startDateLabelEl.textContent = formatSlashDate(dateStr);
+        startDateInput.value = dateStr;
+
+        const start = new Date(dateStr + 'T00:00:00');
+        const now = new Date();
+        if (!Number.isNaN(start.getTime())) {
+          const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diffDays = Math.max(0, Math.floor((today - startDay) / (1000 * 60 * 60 * 24)));
+          daysCounterEl.textContent = diffDays.toLocaleString('ar-EG');
+
+          if (ymdBreakdownEl) {
+            const { years, months, days } = getCalendarBreakdown(startDay, today);
+            ymdBreakdownEl.textContent = `${years} سنة و ${months} شهر و ${days} يوم`;
+          }
+        }
+      }
+
+      // Render flip notes
+      function renderNotes() {
+        notesGrid.innerHTML = '';
+        SECRET_NOTES.forEach((note) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'flip-card h-52 w-full text-right focus:outline-none group';
+          card.setAttribute('aria-label', note.title);
+
+          card.innerHTML = `
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center shadow-[0_10px_30px_rgba(109,25,46,0.08)] group-hover:border-crimsonDust/40 transition">
+                <div class="w-11 h-11 rounded-2xl bg-roseBlush text-crimsonDeep flex items-center justify-center text-lg mb-3">💌</div>
+                <h4 class="font-bold text-crimsonDeep text-base">${note.title}</h4>
+                <span class="text-xs text-[#7c4c58] mt-1">${note.hint}</span>
+              </div>
+              <div class="flip-card-back bg-gradient-to-br from-crimsonDust to-crimsonDeep text-white p-6 flex flex-col items-center justify-center text-center shadow-lg">
+                <p class="font-serif text-lg leading-relaxed">${note.body}</p>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => card.classList.toggle('flipped'));
+          notesGrid.appendChild(card);
+        });
+      }
+
+      // Photo gallery storage & rendering
+      function loadPhotos() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.photos);
+          if (!raw) return DEFAULT_PHOTOS.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PHOTOS.slice();
+        } catch {
+          return DEFAULT_PHOTOS.slice();
+        }
+      }
+
+      function savePhotos(photos) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.photos, JSON.stringify(photos));
+          storageWarning.classList.add('hidden');
+        } catch {
+          storageWarning.textContent = 'مساحة التخزين في المتصفح ممتلئة، تم عرض الصور في الجلسة الحالية فقط. جربي حذف بعض الصور أو تقليل حجمها.';
+          storageWarning.classList.remove('hidden');
+        }
+      }
+
+      function renderGallery() {
+        const photos = loadPhotos();
+        galleryGrid.innerHTML = '';
+
+        photos.forEach((photo) => {
+          const article = document.createElement('article');
+          article.className = 'glass-card rounded-3xl overflow-hidden shadow-[0_12px_32px_rgba(109,25,46,0.08)] flex flex-col';
+
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'aspect-[4/3] w-full overflow-hidden bg-roseSoft';
+
+          const img = document.createElement('img');
+          img.src = photo.src;
+          img.alt = photo.title || photo.caption || 'صورة من ذكرياتنا';
+          img.className = 'w-full h-full object-cover';
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = photo.fallbackSrc || createFallbackSvg(photo.title || 'ذكرى', photo.caption || 'لبسبوستي');
+          };
+          imgWrap.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'p-4 flex-1 flex flex-col justify-between gap-3';
+
+          if (photo.title) {
+            const titleEl = document.createElement('h4');
+            titleEl.className = 'font-serif text-lg font-bold text-crimsonDeep';
+            titleEl.textContent = photo.title;
+            body.appendChild(titleEl);
+          }
+
+          const captionInput = document.createElement('input');
+          captionInput.type = 'text';
+          captionInput.value = photo.caption || '';
+          captionInput.placeholder = 'اكتبي تعليق للصورة...';
+          captionInput.className = 'w-full rounded-xl bg-white/80 border border-crimsonDust/15 px-3 py-2 text-sm text-crimsonDeep focus:outline-none focus:border-crimsonDust';
+          captionInput.addEventListener('change', () => {
+            const current = loadPhotos();
+            const target = current.find((p) => p.id === photo.id);
+            if (target) {
+              target.caption = captionInput.value.trim();
+              savePhotos(current);
+              showToast('تم حفظ التعليق ❤️');
+            }
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.textContent = 'حذف الصورة';
+          removeBtn.className = 'self-end text-xs text-red-700 hover:underline';
+          removeBtn.addEventListener('click', () => {
+            const filtered = loadPhotos().filter((p) => p.id !== photo.id);
+            savePhotos(filtered.length ? filtered : DEFAULT_PHOTOS.slice());
+            renderGallery();
+            showToast('تم حذف الصورة');
+          });
+
+          body.appendChild(captionInput);
+          body.appendChild(removeBtn);
+
+          article.appendChild(imgWrap);
+          article.appendChild(body);
+          galleryGrid.appendChild(article);
+        });
+      }
+
+      function handlePhotoFiles(fileList) {
+        const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+        if (!files.length) return;
+
+        let loaded = 0;
+        const current = loadPhotos();
+
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            current.unshift({
+              id: 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+              src: ev.target.result,
+              caption: file.name.replace(/\.[^/.]+$/, ''),
+            });
+            loaded++;
+            if (loaded === files.length) {
+              savePhotos(current);
+              renderGallery();
+              showToast('تمت إضافة الصور بنجاح ❤️');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      photoFileInput.addEventListener('change', (e) => handlePhotoFiles(e.target.files));
+      dropZone.addEventListener('click', () => photoFileInput.click());
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-crimsonDust', 'bg-roseSoft/70');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-crimsonDust', 'bg-roseSoft/70');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-crimsonDust', 'bg-roseSoft/70');
+        handlePhotoFiles(e.dataTransfer.files);
+      });
+
+      // Settings modal handlers
+      openSettingsBtn.addEventListener('click', () => {
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+      });
+      closeSettingsBtn.addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      });
+      saveSettingsBtn.addEventListener('click', () => {
+        if (startDateInput.value) {
+          localStorage.setItem(STORAGE_KEYS.startDate, startDateInput.value);
+          updateDaysCounter();
+          showToast('تم تحديث تاريخ البداية');
+        }
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      });
+      resetGalleryBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEYS.photos);
+        renderGallery();
+        showToast('تمت استعادة الصور الافتراضية');
+      });
+
+      // Built-in Web Audio API romantic piano/music-box synth
+      let audioCtx = null;
+      let masterGain = null;
+      let synthTimer = null;
+      let isPlayingSynth = false;
+      let usingCustomAudio = false;
+      let noteIndex = 0;
+
+      // Gentle Cmaj7 / Am7 / Fmaj7 / G6 arpeggio frequencies
+      const MELODY = [
+        261.63, 329.63, 392.00, 493.88,
+        220.00, 261.63, 329.63, 392.00,
+        174.61, 220.00, 261.63, 349.23,
+        196.00, 246.94, 293.66, 392.00,
+      ];
+
+      function initAudioCtx() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(volumeSlider.value) * 0.28;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      function playSoftNote(freq) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.35, now + 0.08);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+        osc.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 1.9);
+      }
+
+      function startSynth() {
+        initAudioCtx();
+        stopSynthTimer();
+        isPlayingSynth = true;
+        playSoftNote(MELODY[noteIndex % MELODY.length]);
+        noteIndex++;
+        synthTimer = setInterval(() => {
+          playSoftNote(MELODY[noteIndex % MELODY.length]);
+          noteIndex++;
+        }, 950);
+        setMusicUI(true);
+      }
+
+      function stopSynthTimer() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+        isPlayingSynth = false;
+      }
+
+      function stopAllMusic() {
+        stopSynthTimer();
+        customAudio.pause();
+        setMusicUI(false);
+      }
+
+      function setMusicUI(playing) {
+        iconPlay.classList.toggle('hidden', playing);
+        iconPause.classList.toggle('hidden', !playing);
+        musicStatus.textContent = playing ? 'تعمل الآن' : 'متوقفة';
+      }
+
+      playMusicBtn.addEventListener('click', () => {
+        if (usingCustomAudio) {
+          if (customAudio.paused) {
+            customAudio.play().then(() => setMusicUI(true)).catch(() => showToast('اضغطي مرة أخرى لتشغيل الصوت'));
+          } else {
+            customAudio.pause();
+            setMusicUI(false);
+          }
+          return;
+        }
+
+        if (isPlayingSynth) {
+          stopSynthTimer();
+          setMusicUI(false);
+        } else {
+          startSynth();
+        }
+      });
+
+      volumeSlider.addEventListener('input', () => {
+        const val = parseFloat(volumeSlider.value);
+        customAudio.volume = val;
+        if (masterGain) {
+          masterGain.gain.value = val * 0.28;
+        }
+      });
+
+      audioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopSynthTimer();
+        const url = URL.createObjectURL(file);
+        customAudio.src = url;
+        customAudio.volume = parseFloat(volumeSlider.value);
+        usingCustomAudio = true;
+        trackName.textContent = `أغنية مختارة: ${file.name}`;
+        customAudio.play().then(() => {
+          setMusicUI(true);
+          showToast('تم تشغيل الأغنية ❤️');
+        }).catch(() => {
+          setMusicUI(false);
+        });
+      });
+
+      // Init
+      createFloatingHearts();
+      updateDaysCounter();
+      renderNotes();
+      renderGallery();
+
+      if (sessionStorage.getItem(STORAGE_KEYS.unlocked) === '1') {
+        unlockApp(true);
+      }
+    })();
+  </script>
+</body>
+</html>
